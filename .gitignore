@@ -1,0 +1,11 @@
+.DS_Store
+dist/
+.cloudflare/
+__pycache__/
+*.dmg
+*.zip
+*.app/
+*.p8
+*.pem
+*.p12
+.env*

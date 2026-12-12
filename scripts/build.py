@@ -1,0 +1,103 @@
+"""Build and verify the static Pages or Cloudflare site, using only Python 3."""
+import argparse
+from hashlib import sha256
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+root = Path(__file__).resolve().parents[1]
+source = root / "public"
+output = root / "dist"
+prefix = "/grids-site"
+download = "/downloads/Grids-1.0.2-3.dmg"
+origin = "https://grids.kenpopeye.ccwu.cc"
+digest = "806a4bc1582c8db888f9869d9ba390404285d102d00441cab45c9ea0f59b69a1"
+parser = argparse.ArgumentParser()
+parser.add_argument("--cloudflare", action="store_true", help="Build at the domain root with the verified DMG")
+parser.add_argument("--dmg", type=Path, help="Local copy of the notarized DMG for Cloudflare")
+args = parser.parse_args()
+
+
+def require(condition, msg):
+    if not condition:
+        raise SystemExit(msg)
+
+
+def asset_url(match):
+    value = match.group(2)
+    target = origin + download if value == download else prefix + value
+    return f'{match.group(1)}="{target}"'
+
+
+class CheckPage(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.has_download = False
+        self.store_placeholder = False
+        self.ids = set()
+        self.labels = set()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            require(a["id"] not in self.ids, f"Duplicate ID in {self.path}")
+            self.ids.add(a["id"])
+        if tag == "label":
+            self.labels.add(a.get("for"))
+        if tag == "img":
+            require(a.get("alt") and "width" in a and "height" in a or a["src"].endswith("grids.png"),
+                    f"Missing image description or dimensions in {self.path}")
+        if tag == "button" and a.get("class") == "store":
+            self.store_placeholder = "disabled" in a
+        for key in ("href", "src"):
+            if key not in a:
+                continue
+            url = urlsplit(a[key])
+            if a[key] == (download if args.cloudflare else origin + download):
+                self.has_download = "download" in a
+            if url.scheme in ("mailto", "https"):
+                continue
+            base = "/" if args.cloudflare else prefix + "/"
+            require(url.path.startswith(base), f"Wrong base in {self.path} → {a[key]}")
+            target = output / url.path[len(base):]
+            if target.is_dir():
+                target /= "index.html"
+            require(target.is_file(), f"Missing file {target}")
+            if url.fragment:
+                require(f'id="{url.fragment}"' in target.read_text(), f"Missing fragment in {a[key]}")
+
+
+if output.exists():
+    shutil.rmtree(output)
+shutil.copytree(source, output, ignore=shutil.ignore_patterns("downloads", ".DS_Store"))
+if args.cloudflare:
+    if args.dmg:
+        installer = args.dmg.read_bytes()
+    else:
+        with urlopen(origin + download, timeout=60) as response:
+            installer = response.read()
+    require(sha256(installer).hexdigest() == digest, "Incorrect installer SHA-256")
+    target = output / download[1:]
+    target.parent.mkdir()
+    target.write_bytes(installer)
+else:
+    (output / "_headers").unlink()
+    (output / ".nojekyll").touch()
+    for page in output.rglob("*.html"):
+        page.write_text(re.sub(r'(href|src)="(/[^"]*)"', asset_url, page.read_text()))
+
+for route in ["", "zh", "en", "zh/privacy", "en/privacy", "zh/support", "en/support"]:
+    page = output / route / "index.html"
+    check = CheckPage(page)
+    check.feed(page.read_text())
+    check.close()
+    require(check.labels <= check.ids, f"Broken image selector in {page}")
+    if route in ("", "zh", "en"):
+        require(check.has_download and check.store_placeholder, f"Invalid download controls in {page}")
+        require(check.labels == {"show-weibo", "show-xiaohongshu", "show-threads"}, "Missing screenshot")
+require((output / "index.html").read_bytes() == (output / "en/index.html").read_bytes(), "English pages differ")
+print("Checked all seven pages, navigation, screenshots and download controls.")
