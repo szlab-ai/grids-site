@@ -12,12 +12,15 @@ root = Path(__file__).resolve().parents[1]
 source = root / "public"
 output = root / "dist"
 prefix = "/grids-site"
-download = "/downloads/Grids-1.0.2-3.dmg"
+download = "/downloads/Grids-1.0.3-4.dmg"
+update_archive = "/downloads/Grids-1.0.3-4.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
-digest = "806a4bc1582c8db888f9869d9ba390404285d102d00441cab45c9ea0f59b69a1"
+digest = "0fa10fb0f57d8ae5cef154f83479f838a829619e4d7308177ea39a7bd4732feb"
+zip_digest = "dd34ded362a3153017ef446276e5afb63e36cecc2496436bcd1bb61a0997245a"
 parser = argparse.ArgumentParser()
 parser.add_argument("--cloudflare", action="store_true", help="Build at the domain root with the verified DMG")
 parser.add_argument("--dmg", type=Path, help="Local copy of the notarized DMG for Cloudflare")
+parser.add_argument("--zip", type=Path, help="Local copy of the notarized Sparkle ZIP for Cloudflare")
 args = parser.parse_args()
 
 
@@ -84,6 +87,13 @@ if args.cloudflare:
     target = output / download[1:]
     target.parent.mkdir()
     target.write_bytes(installer)
+    if args.zip:
+        archive = args.zip.read_bytes()
+    else:
+        with urlopen(origin + update_archive, timeout=60) as response:
+            archive = response.read()
+    require(sha256(archive).hexdigest() == zip_digest, "Incorrect update archive SHA-256")
+    (output / update_archive[1:]).write_bytes(archive)
 else:
     (output / "_headers").unlink()
     (output / ".nojekyll").touch()
