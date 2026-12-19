@@ -12,15 +12,16 @@ root = Path(__file__).resolve().parents[1]
 source = root / "public"
 output = root / "dist"
 prefix = "/grids-site"
-download = "/downloads/Grids-1.0.3-4.dmg"
-update_archive = "/downloads/Grids-1.0.3-4.zip"
+download = "/downloads/Grids-1.0.11-13.dmg"
+update_archive = "/downloads/Grids-1.0.11-13.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
-digest = "0fa10fb0f57d8ae5cef154f83479f838a829619e4d7308177ea39a7bd4732feb"
-zip_digest = "dd34ded362a3153017ef446276e5afb63e36cecc2496436bcd1bb61a0997245a"
+digest = "c9fbc940481c554f4215e2b6ad5155a1abf39c2cff20e2ea3b0c8211b6f61ef9"
+zip_digest = "3b4f9753f88741f07451609b2980b66747c3759bc59e1fa22909a61ff0504ca8"
 parser = argparse.ArgumentParser()
 parser.add_argument("--cloudflare", action="store_true", help="Build at the domain root with the verified DMG")
 parser.add_argument("--dmg", type=Path, help="Local copy of the notarized DMG for Cloudflare")
 parser.add_argument("--zip", type=Path, help="Local copy of the notarized Sparkle ZIP for Cloudflare")
+parser.add_argument("--previous-dir", type=Path, help="Verified copies of the previous release for existing links")
 args = parser.parse_args()
 
 
@@ -94,6 +95,19 @@ if args.cloudflare:
             archive = response.read()
     require(sha256(archive).hexdigest() == zip_digest, "Incorrect update archive SHA-256")
     (output / update_archive[1:]).write_bytes(archive)
+    # Keep the last signed feed and any in-flight downloads working during rollout.
+    previous = {
+        "Grids-1.0.3-4.dmg": "0fa10fb0f57d8ae5cef154f83479f838a829619e4d7308177ea39a7bd4732feb",
+        "Grids-1.0.3-4.zip": "dd34ded362a3153017ef446276e5afb63e36cecc2496436bcd1bb61a0997245a",
+    }
+    for filename, expected in previous.items():
+        if args.previous_dir:
+            content = (args.previous_dir / filename).read_bytes()
+        else:
+            with urlopen(origin + "/downloads/" + filename, timeout=60) as response:
+                content = response.read()
+        require(sha256(content).hexdigest() == expected, f"Wrong digest for {filename}")
+        (output / "downloads" / filename).write_bytes(content)
 else:
     (output / "_headers").unlink()
     (output / ".nojekyll").touch()
