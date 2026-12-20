@@ -12,11 +12,11 @@ root = Path(__file__).resolve().parents[1]
 source = root / "public"
 output = root / "dist"
 prefix = "/grids-site"
-download = "/downloads/Grids-1.0.15-17.dmg"
-update_archive = "/downloads/Grids-1.0.15-17.zip"
+download = "/downloads/Grids-1.0.16-18.dmg"
+update_archive = "/downloads/Grids-1.0.16-18.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
-digest = "e0791c3c7f8a79b75efdcf488630440ea852bea84996cacc8b8591ed398eac97"
-zip_digest = "c56d59fb4271246a5b7448e782446c8db6d6bc78f49cac5f978a19890ee5076b"
+digest = "c1b1d49af3a92c6ee491df08a24754135b3eb03aef0fdc8fe1fdbec7fc645935"
+zip_digest = "3f9941a9fed516e6b707f9a3c2cefd7177f87a7a12d217f41ff8139587304579"
 parser = argparse.ArgumentParser()
 parser.add_argument("--cloudflare", action="store_true", help="Build at the domain root with the verified DMG")
 parser.add_argument("--dmg", type=Path, help="Local copy of the notarized DMG for Cloudflare")
@@ -97,6 +97,8 @@ if args.cloudflare:
     (output / update_archive[1:]).write_bytes(archive)
     # Keep the last signed feed and any in-flight downloads working during rollout.
     previous = {
+        "Grids-1.0.15-17.dmg": "e0791c3c7f8a79b75efdcf488630440ea852bea84996cacc8b8591ed398eac97",
+        "Grids-1.0.15-17.zip": "c56d59fb4271246a5b7448e782446c8db6d6bc78f49cac5f978a19890ee5076b",
         "Grids-1.0.14-16.dmg": "a7039b01f27fca8dcd48fe65441fc58539c49e0d0f89ca50c1d492db61db1f01",
         "Grids-1.0.14-16.zip": "246302a5da4cca62615e9a496f0ad8393359d3746d8a9436e472c98d8f5d064f",
         "Grids-1.0.13-15.dmg": "3036d455935a1f5c2ec70585a91dc55962101843f46a1790789b53878a2f1798",
