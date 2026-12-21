@@ -2,6 +2,7 @@
 dist/
 .cloudflare/
 __pycache__/
+*.exe
 *.dmg
 *.zip
 *.app/

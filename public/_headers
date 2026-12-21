@@ -93,3 +93,8 @@
   Content-Type: application/zip
   Content-Disposition: attachment; filename="Grids-1.0.18-20.zip"
   Cache-Control: public, max-age=31536000, immutable, no-transform
+
+/downloads/Grids-1.0.17-windows-x64-setup.exe
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Grids-1.0.17-windows-x64-setup.exe"
+  Cache-Control: public, max-age=31536000, immutable, no-transform

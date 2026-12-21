@@ -17,10 +17,16 @@ update_archive = "/downloads/Grids-1.0.18-20.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
 digest = "c2658a5082f68707794a3668b9e4141475970ce25c518a1cc2ed66cb378218fb"
 zip_digest = "708893c15f2af0279921f7019c851617ed97b2403ca386aea91860f47002b7cb"
+windows_download = "/downloads/Grids-1.0.17-windows-x64-setup.exe"
+windows_digest = "0ee4450bb14a12796697d0b9f7b08a1635f5be93ee29546adb3d9c544731db9a"
+windows_source = "https://grids-win-updates.sznust.workers.dev/" + Path(windows_download).name
+testflight = "https://testflight.apple.com/join/ngB1VVEm"
+installers = (download, windows_download)
 parser = argparse.ArgumentParser()
 parser.add_argument("--cloudflare", action="store_true", help="Build at the domain root with the verified DMG")
 parser.add_argument("--dmg", type=Path, help="Local copy of the notarized DMG for Cloudflare")
 parser.add_argument("--zip", type=Path, help="Local copy of the notarized Sparkle ZIP for Cloudflare")
+parser.add_argument("--windows", type=Path, help="Local copy of the released Windows x64 installer")
 parser.add_argument("--previous-dir", type=Path, help="Verified copies of the previous release for existing links")
 args = parser.parse_args()
 
@@ -32,7 +38,7 @@ def require(condition, msg):
 
 def asset_url(match):
     value = match.group(2)
-    target = origin + download if value == download else prefix + value
+    target = origin + value if value in installers else prefix + value
     return f'{match.group(1)}="{target}"'
 
 
@@ -40,8 +46,8 @@ class CheckPage(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path = path
-        self.has_download = False
-        self.store_placeholder = False
+        self.downloads = set()
+        self.has_beta = False
         self.ids = set()
         self.labels = set()
 
@@ -55,14 +61,15 @@ class CheckPage(HTMLParser):
         if tag == "img":
             require(a.get("alt") and "width" in a and "height" in a or a["src"].endswith("grids.png"),
                     f"Missing image description or dimensions in {self.path}")
-        if tag == "button" and a.get("class") == "store":
-            self.store_placeholder = "disabled" in a
+        if tag == "a":
+            if a.get("href") == testflight and "download" not in a:
+                self.has_beta = True
+            if "download" in a:
+                self.downloads.add(a.get("href"))
         for key in ("href", "src"):
             if key not in a:
                 continue
             url = urlsplit(a[key])
-            if a[key] == (download if args.cloudflare else origin + download):
-                self.has_download = "download" in a
             if url.scheme in ("mailto", "https"):
                 continue
             base = "/" if args.cloudflare else prefix + "/"
@@ -95,6 +102,13 @@ if args.cloudflare:
             archive = response.read()
     require(sha256(archive).hexdigest() == zip_digest, "Incorrect update archive SHA-256")
     (output / update_archive[1:]).write_bytes(archive)
+    if args.windows:
+        windows = args.windows.read_bytes()
+    else:
+        with urlopen(windows_source, timeout=60) as response:
+            windows = response.read()
+    require(sha256(windows).hexdigest() == windows_digest, "Incorrect Windows installer SHA-256")
+    (output / windows_download[1:]).write_bytes(windows)
     # Keep the last signed feed and any in-flight downloads working during rollout.
     previous = {
         "Grids-1.0.17-19.dmg": "f3e8f06cc314bdd5e7970d9b153058647a076e8db1afbf66fb889e58b2648588",
@@ -134,8 +148,15 @@ for route in ["", "zh", "en", "zh/privacy", "en/privacy", "zh/support", "en/supp
     check.feed(page.read_text())
     check.close()
     require(check.labels <= check.ids, f"Broken image selector in {page}")
+    if route.endswith("/support"):
+        require(check.has_beta and windows_digest in page.read_text(), f"Check installer instructions in {page}")
     if route in ("", "zh", "en"):
-        require(check.has_download and check.store_placeholder, f"Invalid download controls in {page}")
+        expected = {url if args.cloudflare else origin + url for url in installers}
+        require(check.downloads == expected and check.has_beta, f"Invalid download controls in {page}")
+        for url in installers:
+            version = Path(url).name.split("-")[1]
+            label = f"<small>{version} · {Path(url).suffix[1:].upper()} · "
+            require(label in page.read_text(), f"Missing or stale download version in {page}")
         require(check.labels == {"show-weibo", "show-xiaohongshu", "show-threads"}, "Missing screenshot")
 require((output / "index.html").read_bytes() == (output / "en/index.html").read_bytes(), "English pages differ")
 print("Checked all seven pages, navigation, screenshots and download controls.")
