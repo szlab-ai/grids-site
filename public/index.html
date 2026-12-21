@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grids — Your daily sites, one shortcut away.</title>
+<meta name="description" content="Keep your sites in one sidebar. Translate pages alongside the original on Mac. On Mac and Windows, bring your own API key (BYOK) to chat with AI about the page you’re reading.">
 <link rel="icon" href="/grids.png"><link rel="stylesheet" href="/site.css">
 <link rel="alternate" hreflang="zh-Hans" href="/zh/">
 </head><body>
@@ -11,7 +12,7 @@
   <div class="intro">
     <div class="eyebrow">Grids for Mac &amp; Windows</div>
     <h1>Your daily sites, one shortcut away.</h1>
-    <p>Keep Weibo, Rednote and Threads in one sidebar. Switch sites with ⌘ and a number on Mac, or Ctrl and a number on Windows.</p>
+    <p>Keep your sites in one sidebar. <a href="/en/#translate">Read pages in two languages</a> in the direct Mac edition. On Mac and Windows, use your own API key to <a href="/en/#ask">ask AI about the page</a>.</p>
     <div class="downloads" id="download">
       <a class="download" href="/downloads/Grids-1.0.18-20.dmg" download>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12.5" rx="1.7"/><path d="M1 19.5h22"/></svg>
@@ -46,6 +47,31 @@
 </fieldset>
 </div>
 <div class="highlights">
+  <section id="translate" class="feature">
+    <div>
+      <div class="eyebrow">Page translation · Mac direct edition</div>
+      <h2>Read both languages together</h2>
+      <p>Press ⌥M to see the translation under each paragraph. Grids starts with what’s in view and keeps going as you scroll. Press again to return to the original.</p>
+      <p>Apple Translate is the default. You can also choose Google Translate or Microsoft Translator. All three work without an API key.</p>
+      <a class="guide" href="/en/support/#translate">Choose a language and service <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="capture" href="/screens/translate-en.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot · Grids displays an island guide with the English translation directly below each French paragraph.">
+      <img src="/screens/translate-en.webp" width="1072" height="1208" loading="lazy" alt="Grids displays an island guide with the English translation directly below each French paragraph.">
+    </a>
+  </section>
+  <section id="ask" class="feature">
+    <div>
+      <div class="eyebrow">Ask Grids · Mac &amp; Windows</div>
+      <h2>Ask AI as you read</h2>
+      <p>Open Ask Grids beside a page. Reading a recipe for one? Ask how to make two cups, then follow up about how much water to use for each pour.</p>
+      <p>Bring your own API key (BYOK) for OpenAI, DeepSeek or a compatible service. You can also ask about selected text or part of an image.</p>
+      <a class="guide" href="/en/support/#ask">How to connect a model <span aria-hidden="true">→</span></a>
+      <small class="example-note">Mac screenshot with a sample recipe and conversation.</small>
+    </div>
+    <a class="capture" href="/screens/ask-en.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot · A pour-over recipe on the left and an Ask Grids conversation on the right scaling it to two cups and explaining each pour.">
+      <img src="/screens/ask-en.webp" width="1600" height="1148" loading="lazy" alt="A pour-over recipe on the left and an Ask Grids conversation on the right scaling it to two cups and explaining each pour.">
+    </a>
+  </section>
   <section class="feature general">
     <div>
       <div class="eyebrow">Window and menu bar</div>
@@ -82,7 +108,7 @@
 </div>
 <div class="features">
   <section><kbd class="key">⌘ N</kbd><h2>Keep accounts separate</h2><p>Choose desktop or mobile view when adding a site. Right-click its icon and choose Add another account to keep two sign-ins separate.</p></section>
-  <section><kbd class="key">⌘ 1–9</kbd><h2>Switch by position</h2><p>Hold ⌘ and drag sidebar icons to reorder them. Press ⌘ and a number to jump to one of the first nine sites.</p></section>
+  <section><kbd class="key">⌘ 1–9</kbd><h2>Switch by position</h2><p>Hold ⌘ and drag sidebar icons to reorder them. To open one of the first nine sites, press ⌘ and its number on Mac, or Ctrl and its number on Windows.</p></section>
   <section><kbd class="key">Esc</kbd><h2>Return to your feed</h2><p>Smart mode opens external articles in a reading pane. Press Esc to return to the page you were reading.</p></section>
   <section><kbd class="key">⌘ ⇧ M</kbd><h2>Preview images on hover</h2><p>Enable previews in Settings → Websites and hover over a supported image to see it up close. Press ⌘⇧M to switch between the Grids and site viewers.</p></section>
 </div>

@@ -2,6 +2,7 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grids — 常用网页，随手切换。</title>
+<meta name="description" content="把常用网站收进一个侧栏。在 Mac 上逐段对照原文和译文。在 Mac 和 Windows 上用自己的 API Key（BYOK）连接 AI，边读网页边问 Grids。">
 <link rel="icon" href="/grids.png"><link rel="stylesheet" href="/site.css">
 <link rel="alternate" hreflang="en" href="/en/">
 </head><body>
@@ -11,7 +12,7 @@
   <div class="intro">
     <div class="eyebrow">Grids 桌面版</div>
     <h1>常用网页，<br>随手切换。</h1>
-    <p>把微博、小红书和 Threads 收进一个侧栏。在 Mac 上按 ⌘ 加数字键，在 Windows 上按 Ctrl 加数字键，随时切换网站。</p>
+    <p>把常用网站收进一个侧栏。用自己的 API Key 连接 AI，<a href="/zh/#ask">边看边问</a>。Mac 独立版还可以<a href="/zh/#translate">逐段对照原文和译文</a>。</p>
     <div class="downloads" id="download">
       <a class="download" href="/downloads/Grids-1.0.18-20.dmg" download>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12.5" rx="1.7"/><path d="M1 19.5h22"/></svg>
@@ -46,6 +47,31 @@
 </fieldset>
 </div>
 <div class="highlights">
+  <section id="translate" class="feature">
+    <div>
+      <div class="eyebrow">网页翻译 · Mac 独立版</div>
+      <h2>译文就在原文下方</h2>
+      <p>按 ⌥M，Grids 先翻译眼前的段落。往下滚动就接着翻，再按一次回到原文。</p>
+      <p>默认用 Apple 翻译。也可以选 Google 翻译或微软翻译，这三种都不用填 API Key。</p>
+      <a class="guide" href="/zh/support/#translate">选择语言和翻译服务 <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="capture" href="/screens/translate-zh.webp" target="_blank" rel="noopener" aria-label="查看大图 · Grids 的海岛一日游示例。每段英文下方紧跟中文译文，左侧细线标出译文。">
+      <img src="/screens/translate-zh.webp" width="1072" height="1208" loading="lazy" alt="Grids 的海岛一日游示例。每段英文下方紧跟中文译文，左侧细线标出译文。">
+    </a>
+  </section>
+  <section id="ask" class="feature">
+    <div>
+      <div class="eyebrow">问 Grids · Mac &amp; Windows</div>
+      <h2>边看网页，边问 AI</h2>
+      <p>在网页旁打开「问 Grids」。看到一人份的咖啡配方，直接问两人份要多少豆子，再追问每次要加多少水。</p>
+      <p>用自己的 API Key（BYOK）连接 OpenAI、DeepSeek 等服务。还可以选中文字或框选图片来提问。</p>
+      <a class="guide" href="/zh/support/#ask">如何连接模型 <span aria-hidden="true">→</span></a>
+      <small class="example-note">图为 Mac 版，配方和对话均为示例。</small>
+    </div>
+    <a class="capture" href="/screens/ask-zh.webp" target="_blank" rel="noopener" aria-label="查看大图 · 左侧是一人份手冲咖啡配方，右侧的问 Grids 换算出两人份用量，并回答每次该注多少水。">
+      <img src="/screens/ask-zh.webp" width="1600" height="1148" loading="lazy" alt="左侧是一人份手冲咖啡配方，右侧的问 Grids 换算出两人份用量，并回答每次该注多少水。">
+    </a>
+  </section>
   <section class="feature general">
     <div>
       <div class="eyebrow">窗口与菜单栏</div>
@@ -82,7 +108,7 @@
 </div>
 <div class="features">
   <section><kbd class="key">⌘ N</kbd><h2>一个网站，两个账号</h2><p>添加网站时选好桌面或移动视图。右键点侧栏图标，选「添加另一个账号」，就能保留两套登录状态。</p></section>
-  <section><kbd class="key">⌘ 1–9</kbd><h2>按顺序切换</h2><p>按住 ⌘ 拖动侧栏图标，把常用网站排在前面。按 ⌘ 加数字键，直接跳到对应位置。</p></section>
+  <section><kbd class="key">⌘ 1–9</kbd><h2>按顺序切换</h2><p>按住 ⌘ 拖动侧栏图标，把常用网站排在前面。在 Mac 上按 ⌘ 加数字键，在 Windows 上按 Ctrl 加数字键，直接跳到对应位置。</p></section>
   <section><kbd class="key">Esc</kbd><h2>看完外链，回到原处</h2><p>智能模式下，外部文章会在临时阅读页打开。按 Esc 返回信息流，原来的页面还在。</p></section>
   <section><kbd class="key">⌘ ⇧ M</kbd><h2>悬停看大图</h2><p>在「设置 → 网站」开启悬停预览，移到支持的图片上就能放大查看。按 ⌘⇧M 可切换 Grids 和网站自带的查看器。</p></section>
 </div>
