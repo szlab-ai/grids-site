@@ -94,6 +94,16 @@
   Content-Disposition: attachment; filename="Grids-1.0.18-20.zip"
   Cache-Control: public, max-age=31536000, immutable, no-transform
 
+/downloads/Grids-1.0.20-22.dmg
+  Content-Type: application/x-apple-diskimage
+  Content-Disposition: attachment; filename="Grids-1.0.20-22.dmg"
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+
+/downloads/Grids-1.0.20-22.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="Grids-1.0.20-22.zip"
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+
 /downloads/Grids-1.0.17-windows-x64-setup.exe
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Grids-1.0.17-windows-x64-setup.exe"
