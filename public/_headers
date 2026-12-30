@@ -133,3 +133,13 @@
   Content-Type: application/zip
   Content-Disposition: attachment; filename="Grids-1.0.22-24.zip"
   Cache-Control: public, max-age=31536000, immutable, no-transform
+
+/downloads/Grids-1.0.23-25.dmg
+  Content-Type: application/x-apple-diskimage
+  Content-Disposition: attachment; filename="Grids-1.0.23-25.dmg"
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+
+/downloads/Grids-1.0.23-25.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="Grids-1.0.23-25.zip"
+  Cache-Control: public, max-age=31536000, immutable, no-transform

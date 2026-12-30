@@ -12,11 +12,11 @@ root = Path(__file__).resolve().parents[1]
 source = root / "public"
 output = root / "dist"
 prefix = "/grids-site"
-download = "/downloads/Grids-1.0.22-24.dmg"
-update_archive = "/downloads/Grids-1.0.22-24.zip"
+download = "/downloads/Grids-1.0.23-25.dmg"
+update_archive = "/downloads/Grids-1.0.23-25.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
-digest = "58e81d2ee3bcbe45e34d6c081cb21e76650200412fd3712988a4fad2e5b50588"
-zip_digest = "718190b2348069ec5fc188a060dd33e3a706780ba37563225e5002bb626c8d44"
+digest = "caec835c4c3de932e13ad67e661dab107c9472c8cdef4db1e33103c03eb2f345"
+zip_digest = "8ce9907bf3ff328bd51069a84256ade7ffc33e4cdcb2d3d9f5809a3e931756e5"
 windows_download = "/downloads/Grids-1.0.18-windows-x64-setup.exe"
 windows_digest = "c1d9b0b51d7eed0018ae1f1972e414b547c1a98382e47e314c08b13ea0aa8299"
 windows_source = "https://grids-win-updates.sznust.workers.dev/" + Path(windows_download).name
@@ -111,6 +111,8 @@ if args.cloudflare:
     (output / windows_download[1:]).write_bytes(windows)
     # Keep the last signed feed and any in-flight downloads working during rollout.
     previous = {
+        "Grids-1.0.22-24.dmg": "58e81d2ee3bcbe45e34d6c081cb21e76650200412fd3712988a4fad2e5b50588",
+        "Grids-1.0.22-24.zip": "718190b2348069ec5fc188a060dd33e3a706780ba37563225e5002bb626c8d44",
         "Grids-1.0.21-23.dmg": "8c90550c5d12b4da2b450da040a1310cdc05dc3425690c45427ed1b0eba8506d",
         "Grids-1.0.21-23.zip": "787dbf01891301490b3421bf5b5c0b9c6ffec7ea90e86e9f87c471640a6bf3ec",
         "Grids-1.0.20-22.dmg": "80edc18bd32e5cd71707b57cfc52dc346444626b0c064fd83a68d7aeb24290b7",
