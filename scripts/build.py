@@ -12,13 +12,13 @@ root = Path(__file__).resolve().parents[1]
 source = root / "public"
 output = root / "dist"
 prefix = "/grids-site"
-download = "/downloads/Grids-1.0.20-22.dmg"
-update_archive = "/downloads/Grids-1.0.20-22.zip"
+download = "/downloads/Grids-1.0.21-23.dmg"
+update_archive = "/downloads/Grids-1.0.21-23.zip"
 origin = "https://grids.kenpopeye.ccwu.cc"
-digest = "80edc18bd32e5cd71707b57cfc52dc346444626b0c064fd83a68d7aeb24290b7"
-zip_digest = "cf720ed10f631887dd761e0d9eba6559e009827d377bc5ed085bffae14cc2b6b"
-windows_download = "/downloads/Grids-1.0.17-windows-x64-setup.exe"
-windows_digest = "0ee4450bb14a12796697d0b9f7b08a1635f5be93ee29546adb3d9c544731db9a"
+digest = "8c90550c5d12b4da2b450da040a1310cdc05dc3425690c45427ed1b0eba8506d"
+zip_digest = "787dbf01891301490b3421bf5b5c0b9c6ffec7ea90e86e9f87c471640a6bf3ec"
+windows_download = "/downloads/Grids-1.0.18-windows-x64-setup.exe"
+windows_digest = "c1d9b0b51d7eed0018ae1f1972e414b547c1a98382e47e314c08b13ea0aa8299"
 windows_source = "https://grids-win-updates.sznust.workers.dev/" + Path(windows_download).name
 testflight = "https://testflight.apple.com/join/ngB1VVEm"
 installers = (download, windows_download)
@@ -111,6 +111,9 @@ if args.cloudflare:
     (output / windows_download[1:]).write_bytes(windows)
     # Keep the last signed feed and any in-flight downloads working during rollout.
     previous = {
+        "Grids-1.0.20-22.dmg": "80edc18bd32e5cd71707b57cfc52dc346444626b0c064fd83a68d7aeb24290b7",
+        "Grids-1.0.20-22.zip": "cf720ed10f631887dd761e0d9eba6559e009827d377bc5ed085bffae14cc2b6b",
+        "Grids-1.0.17-windows-x64-setup.exe": "0ee4450bb14a12796697d0b9f7b08a1635f5be93ee29546adb3d9c544731db9a",
         "Grids-1.0.18-20.dmg": "c2658a5082f68707794a3668b9e4141475970ce25c518a1cc2ed66cb378218fb",
         "Grids-1.0.18-20.zip": "708893c15f2af0279921f7019c851617ed97b2403ca386aea91860f47002b7cb",
         "Grids-1.0.17-19.dmg": "f3e8f06cc314bdd5e7970d9b153058647a076e8db1afbf66fb889e58b2648588",
